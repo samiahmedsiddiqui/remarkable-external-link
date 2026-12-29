@@ -1,0 +1,23 @@
+{
+	"name": "remarkable-external-link",
+	"platform": "npm",
+	"description": "Remarkable plugin that adds `target` and `rel` attributes on external links. Also, provide ability to insert text/html inside and/or outside a link.",
+	"tagline": "Open external links in a new tab with Remarkable",
+	"author": {
+		"name": "TrunkCode",
+		"url": "https://www.trunkcode.com/"
+	},
+	"homepage": "https://www.trunkcode.com/products/remarkable-external-link/",
+	"topics": [
+		"npm-package",
+		"remarkable",
+		"remarkable-plugin",
+		"plugin",
+		"external-link",
+		"target-blank",
+		"rel-noopener",
+		"markdown",
+		"docusaurus-external-link"
+	],
+	"license": "MIT"
+}
