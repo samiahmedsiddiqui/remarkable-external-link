@@ -1,7 +1,7 @@
 {
   "name": "remarkable-external-link",
   "description": "Remarkable plugin that adds `target` and `rel` attributes on external links. Also, provide ability to insert text/html inside and/or outside a link.",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "main": "index.js",
   "types": "types/index.d.ts",
   "files": [
@@ -13,42 +13,48 @@
   "scripts": {
     "build": "rm -f index.js && tsc",
     "lint": "eslint .",
-    "lint:js": "eslint . --ext .js",
-    "lint:ts": "eslint . --ext .ts",
-    "test": "npm run test:link && npm run test:link-text && npm run test:tsd",
-    "test:link": "mocha test/link.js",
-    "test:link-text": "mocha test/link-text.js",
-    "test:tsd": "npx tsd"
+    "test": "node --test test/link.js test/link-text.js test/fixes.js && tsd",
+    "test:tsd": "tsd"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/samiahmedsiddiqui/remarkable-external-link.git"
+    "url": "git+https://github.com/samiahmedsiddiqui/remarkable-external-link.git"
   },
   "keywords": [
     "remarkable",
+    "remarkable-plugin",
     "plugin",
     "external-link",
+    "target-blank",
+    "rel-noopener",
+    "markdown",
     "docusaurus-external-link"
   ],
-  "author": "Sami Ahmed Siddiqui <sami.siddiqui@yasglobal.com> (https://www.yasglobal.com/)",
+  "author": {
+    "name": "TrunkCode",
+    "url": "https://www.trunkcode.com/"
+  },
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/samiahmedsiddiqui/remarkable-external-link/issues"
   },
-  "homepage": "https://github.com/samiahmedsiddiqui/remarkable-external-link#readme",
+  "homepage": "https://www.trunkcode.com/products/remarkable-external-link/",
   "runkitExampleFilename": "runkitExample.js",
   "dependencies": {
-    "detect-external-link": "1.0.2"
+    "detect-external-link": "^2.0.1"
   },
   "devDependencies": {
-    "@types/node": "20.4.4",
-    "@types/remarkable": "2.0.3",
-    "@typescript-eslint/eslint-plugin": "6.2.0",
-    "@typescript-eslint/parser": "6.2.0",
-    "eslint": "8.45.0",
-    "mocha": "10.2.0",
+    "@eslint/js": "10.0.1",
+    "@types/node": "20.19.43",
+    "@types/remarkable": "2.0.9",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
     "remarkable": "2.0.1",
-    "tsd": "0.28.1",
-    "typescript": "5.1.6"
+    "tsd": "0.33.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.79.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

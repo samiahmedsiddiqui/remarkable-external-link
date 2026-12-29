@@ -1,7 +1,8 @@
 'use strict';
 
 const { Remarkable } = require('remarkable');
-const assert = require('assert');
+const assert = require('node:assert');
+const { describe, it } = require('node:test');
 const remarkableExternalLink = require('../index').default;
 
 const testString = `This is an [Example](http://example.com) link, [Google](https://google.com) link, [Facebook](https://facebook.com) link, [Test Example](http://test.example.com/) link, [Test2 Example](http://test2.example.com/) link and [Relative](/docs/concept/) link.`;

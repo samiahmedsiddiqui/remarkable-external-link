@@ -2,8 +2,6 @@
 
 [![NPM version][npm-image]][npm-url]
 [![Downloads][downloads-image]][npm-url]
-[![AppVeyor Build Status][appveyor-image]][appveyor-url]
-<!-- [![Build Status][travis-image]][travis-url] -->
 
 [Remarkable](https://www.npmjs.com/package/remarkable) plugin that adds `target` and `rel` attributes on external links. It also provides ability to insert Text/HTML inside and/or outside a link for external links or for all the links (including external) depending on your configuration.
 
@@ -106,9 +104,3 @@ to
 [npm-image]: https://img.shields.io/npm/v/remarkable-external-link.svg
 [npm-url]: https://www.npmjs.com/package/remarkable-external-link
 [downloads-image]: https://img.shields.io/npm/dm/remarkable-external-link.svg
-
-<!-- [travis-image]: https://travis-ci.org/samiahmedsiddiqui/remarkable-external-link.svg?branch=master
-[travis-url]: https://travis-ci.org/github/samiahmedsiddiqui/remarkable-external-link -->
-
-[appveyor-url]: https://ci.appveyor.com/project/samiahmedsiddiqui/remarkable-external-link
-[appveyor-image]: https://img.shields.io/appveyor/ci/samiahmedsiddiqui/remarkable-external-link.svg?label=appveyor

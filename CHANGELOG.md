@@ -1,5 +1,20 @@
 # remarkable-external-link changelog
 
+## 2.3.0 - Dec 29, 2026
+
+### Fix
+
+- The plugin works without options (`md.use(remarkableExternalLink)`) instead of throwing an error.
+- `target` and `rel` values are escaped, so a quote in them can't break out of the attribute.
+- TypeScript: `hosts` is a list of strings and `options` is optional.
+- Each Remarkable instance keeps its own state, so instances with different options can't affect each other.
+
+### Maintenance
+
+- Updated `detect-external-link` to 2.0.1 and the development tools (ESLint 10, TypeScript 5.9, tsd 0.33), moved the tests to Node.js's built-in test runner and removed the old Travis CI and AppVeyor setup.
+- Package details now point to TrunkCode.
+- Requires Node.js 18 or newer.
+
 ## 2.2.1 - Aug 25, 2023
 
 ### Bug
