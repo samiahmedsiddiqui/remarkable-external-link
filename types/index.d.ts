@@ -1,13 +1,14 @@
 import { Remarkable } from 'remarkable';
 
-export default function remarkableExternalLink (md: Remarkable, options: configOptions): void;
+export default function remarkableExternalLink (md: Remarkable, options?: configOptions): void;
 
 export type detectExternalLinkConfig = {
   hosts: string[];
 };
 
 export type configOptions = {
-  hosts?: [];
+  hosts?: string[];
+  /** @deprecated Use `hosts` instead. */
   host?: string;
   target?: string;
   rel?: string;

@@ -2,9 +2,20 @@ import * as types from '../types/index.d';
 import detectExternalLink from 'detect-external-link';
 import { Remarkable } from 'remarkable';
 
-const linkExternalStack: Array<boolean> = [];
+/**
+ * Escapes a value for use inside a double-quoted HTML attribute.
+ * @param value The value.
+ * @returns The escaped value.
+ */
+function escapeAttribute(value: string): string {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
 
-export default function remarkableExternalLink (md: Remarkable, options: types.configOptions): void {
+export default function remarkableExternalLink (md: Remarkable, options?: types.configOptions): void {
   const defaultOptions: types.defaultOptions = {
     'rel': 'noopener',
     'target': '_blank',
@@ -13,7 +24,10 @@ export default function remarkableExternalLink (md: Remarkable, options: types.c
   const defaultOpenRender = md.renderer.rules.link_open;
   const defaultCloseRender = md.renderer.rules.link_close;
 
-  const finalConfig: types.configOptions = Object.assign({}, defaultOptions, options);
+  const finalConfig: types.configOptions = Object.assign({}, defaultOptions, options || {});
+
+  // whether each open link is external, kept per Remarkable instance
+  const linkExternalStack: Array<boolean> = [];
 
   const externalLinkConfig: types.detectExternalLinkConfig = {
     hosts: [],
@@ -30,7 +44,8 @@ export default function remarkableExternalLink (md: Remarkable, options: types.c
     externalLinkConfig.hosts = [finalConfig.host];
   }
 
-  // eslint-disable-next-line camelcase
+  const attributes = ' target="' + escapeAttribute(finalConfig.target as string) + '" rel="' + escapeAttribute(finalConfig.rel as string) + '"';
+
   md.renderer.rules.link_open = function (tokens: Remarkable.LinkOpenToken[], idx: number, ...args: []) {
     let result = defaultOpenRender(tokens, idx, ...args);
     let externalLink = false;
@@ -39,15 +54,15 @@ export default function remarkableExternalLink (md: Remarkable, options: types.c
       const urlHref = tokens[idx].href;
 
       if (detectExternalLink(urlHref, externalLinkConfig)) {
-        // eslint-disable-next-line max-len
-        result = result.replace('>', ' target="' + finalConfig.target + '" rel="' + finalConfig.rel + '">');
+        result = result.replace('>', attributes + '>');
         externalLink = true;
       }
     }
 
     linkExternalStack.push(externalLink);
-    if (externalLink || !finalConfig.externalOnly)
-      result = (options.beforeLink || "") + result + (options.beforeLinkText || "");
+    if (externalLink || !finalConfig.externalOnly) {
+      result = (finalConfig.beforeLink || '') + result + (finalConfig.beforeLinkText || '');
+    }
 
     return result;
   };
@@ -56,8 +71,9 @@ export default function remarkableExternalLink (md: Remarkable, options: types.c
     let result = defaultCloseRender(tokens, idx, ...args);
 
     const externalLink = linkExternalStack.pop();
-    if (externalLink || !finalConfig.externalOnly)
-      result = (options.afterLinkText || "") + result + (options.afterLink || "");
+    if (externalLink || !finalConfig.externalOnly) {
+      result = (finalConfig.afterLinkText || '') + result + (finalConfig.afterLink || '');
+    }
 
     return result;
   };

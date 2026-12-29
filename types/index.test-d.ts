@@ -38,3 +38,5 @@ if (insertText) {
   md.use(remarkableExternalLink, insertText);
   md.render(testString);
 }
+
+md.use(remarkableExternalLink);
